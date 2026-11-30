@@ -126,7 +126,8 @@ endef
 # that creates one, so demanding one first would make it unreachable on a
 # fresh clone, which is exactly when it is most useful. 'coverage' runs the
 # tests and reads no backup configuration at all, and neither does
-# 'print-shell-scripts', which lists what it measures. The workbench
+# 'print-shell-scripts', which lists what it measures, or 'cross-review',
+# which reviews the branch. The workbench
 # targets (host/workbench.mk, included at the end) join them both for the
 # same reason from the other direction: they open the workbenches, which is
 # where somebody would go to work on this repository, and an env file is
@@ -134,7 +135,7 @@ endef
 # one would mean a fresh clone could not get to work without first inventing
 # a backup profile it is not going to use.
 WORKBENCH_GOALS := claude codex claude-shell codex-shell unlock workbench-help workbench-up workbench-down workbench-status workbench-build workbench-pull
-ifneq ($(filter-out help new-profile coverage print-shell-scripts $(WORKBENCH_GOALS),$(MAKECMDGOALS)),)
+ifneq ($(filter-out help new-profile coverage print-shell-scripts cross-review $(WORKBENCH_GOALS),$(MAKECMDGOALS)),)
 ifeq ($(wildcard $(ENV_FILE)),)
 $(error $(_missing_env_file_message))
 endif
@@ -247,7 +248,7 @@ endef
 .PHONY: restore restore_to_origin restore_as_root restore_as_root_to_origin
 .PHONY: r ro rr rro view view_as_root v vr
 .PHONY: run_container run_container_as_root check-passkey clean new-profile
-.PHONY: third-party-licenses third-party-licenses-check coverage print-shell-scripts
+.PHONY: third-party-licenses third-party-licenses-check coverage print-shell-scripts cross-review
 
 all: build run_container
 
@@ -282,6 +283,8 @@ help:
 		'  coverage                    Python and shell test coverage in containers, 100% or fail.' \
 		'  print-shell-scripts         List the shell scripts coverage measures.' \
 		'  help                        Show this help.' \
+		'  cross-review                Blind review of this branch by the other vendor'"'"'s agent' \
+		'                              (REVIEWER=codex|claude; AGENTS.md, "Review before a pull request").' \
 		'  workbench-help              The workbench targets: make claude, make codex, make unlock...' \
 		'' \
 		'If the env file does not exist, create it first:' \
@@ -902,3 +905,11 @@ workbench-help:
 		'  Clone ivan-pinatti-labs/devcontainer-airlock there, or set WORKBENCH_HOME,' \
 		'  for make claude, make codex, make unlock and the rest (.devcontainer/README.md).'
 endif
+
+# The cross-review hook from pre-commit-checklists, which the manual stage
+# alone runs. It runs where the reviewer CLIs and their logins are, or in L2
+# through the airlock's review broker (`l2 --review -- make cross-review`).
+# --all-files keeps pre-commit from setting unstaged changes aside, so the
+# hook can refuse a dirty tree.
+cross-review:
+	pre-commit run cross-review --hook-stage manual --all-files

@@ -62,3 +62,7 @@ CLAUDE.local.md
 .claude/settings.local.json
 .claude/agents/local/
 .claude/worktrees/
+
+# Rounds of `make cross-review` (the cross-review hook), kept by default in
+# the main checkout and shared by its worktrees
+.cross-review/

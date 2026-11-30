@@ -18,7 +18,7 @@
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 repos:
   - repo: https://github.com/ivan-pinatti-labs/pre-commit-checklists
-    rev: v3.7.4
+    rev: v3.8.0
     hooks:
       # Large-file, merge-conflict and line-ending hygiene. No selector needed.
       - id: checklist-basic
@@ -107,6 +107,11 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
+
+      # The blind cross review (AGENTS.md, "Review before a pull request"):
+      # `make cross-review`. Its manifest pins it to the manual stage, so no
+      # commit runs it.
+      - id: cross-review
 
   # CITATION.cff is the one file in this repository that no checklist reaches.
   # It is YAML, but `identify` tags it only `text`, since the tag comes from
