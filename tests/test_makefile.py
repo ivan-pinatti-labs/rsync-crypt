@@ -223,6 +223,16 @@ def test_help_works_even_when_the_env_file_is_missing():
     assert "Usage:" in result.stdout
 
 
+def test_cross_review_works_even_when_the_env_file_is_missing():
+    """cross-review is filtered out of the env file guard too: a fresh clone
+    reviews a branch without inventing a backup profile. The guard is a parse
+    time $(error), so a dry run is enough to show it is not in the way."""
+    result = run(["make", "--dry-run", "cross-review", "ENV_FILE=.env.does-not-exist"])
+    assert result.returncode == 0, result.stdout + result.stderr
+    recipe = "pre-commit run cross-review --hook-stage manual --all-files"
+    assert recipe in result.stdout
+
+
 def test_env_file_override_is_honoured(build_env_file):
     """A non-default ENV_FILE should be picked up rather than ignored."""
     result = run(["make", "build", f"ENV_FILE={build_env_file}", "--dry-run"])
