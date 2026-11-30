@@ -108,6 +108,11 @@ repos:
         always_run: true
         stages: [pre-commit]
 
+      # The blind cross review (AGENTS.md, "Review before a pull request"):
+      # `make cross-review`. Its manifest pins it to the manual stage, so no
+      # commit runs it.
+      - id: cross-review
+
   # CITATION.cff is the one file in this repository that no checklist reaches.
   # It is YAML, but `identify` tags it only `text`, since the tag comes from
   # the extension and `.cff` is not one it knows. Widening checklist-yaml's
