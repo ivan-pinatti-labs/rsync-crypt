@@ -373,8 +373,9 @@ permissive window on the list. Since the 2026-12-07 renewal all eleven are
 share the 60 day window again, by severity rather than by default.
 
 Do not tie the window to gocryptfs's own release cadence, which cannot carry
-it. Upstream has shipped nothing since v2.6.1 (2025-08-10), and its historical
-gaps run from one month to nineteen.
+it. Upstream went fifteen months from v2.6.1 (2025-08-10) to v2.7.0
+(2026-11-11), its historical gaps run from one month to nineteen, and Alpine
+packaging a release adds its own wait on top.
 
 ### Which fixes Alpine can deliver, and which it cannot
 
@@ -480,12 +481,11 @@ see "CI never autofixes" in `AGENTS.md`.
 ### Why not build gocryptfs from source
 
 The Dockerfile installs gocryptfs from Alpine's own package repository
-(`apk add gocryptfs~=${GOCRYPTFS_VERSION}`), not by compiling gocryptfs's
-`master` branch. `master` already carries the fix for all but one CVE in
-`.trivyignore.yaml`: it has moved past the vendored `golang.org/x/crypto`
-version the Alpine package still ships, though not yet (as of 2026-10-06)
-to the v0.55.0 that CVE-2026-56854 needs. Building from source would clear
-most of the accepted-risk list immediately.
+(`apk add gocryptfs~=${GOCRYPTFS_VERSION}`), not by compiling gocryptfs
+itself. The v2.7.0 release carries the fix for every CVE in
+`.trivyignore.yaml` (it requires `golang.org/x/crypto` v0.58.0, past the
+v0.33.0 the Alpine package still ships), so building it from source would
+clear the accepted-risk list immediately.
 
 That trade is deliberate, not an oversight. The Alpine package is built,
 tested, and signed as part of a distribution release process this project
