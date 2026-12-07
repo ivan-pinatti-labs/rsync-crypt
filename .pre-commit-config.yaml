@@ -246,10 +246,10 @@ repos:
       # `trivy image` reported 0 CRITICAL/HIGH, and `trivy rootfs` against
       # the binary extracted from that same image reported exactly the 12
       # entries that file carries. So the `rootfs` scan below is the only
-      # thing here that can see them, which is also what makes their
-      # `expired_at` dates mean anything: without it those entries suppress
-      # findings no gate ever produces, and an expiry lapses with nothing
-      # failing. See docs/SECURITY.md's "Every entry expires".
+      # thing here that can see them, and it reports what an expired entry
+      # lets back through. What makes an `expired_at` date fail something is
+      # the blocking copy of this scan in publish-image.yml, at release. See
+      # docs/SECURITY.md's "Every entry expires".
       #
       # The container the extraction creates is removed by cleanup(), not
       # inline after the copy, because `docker create` leaves it in the

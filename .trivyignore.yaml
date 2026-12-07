@@ -77,7 +77,9 @@
 # rootfs` scan against the extracted binary, on top of its `trivy image` scan:
 # see publish-image.yml's "Scan the gocryptfs binary with Trivy (gate,
 # amd64)". .pre-commit-config.yaml's `trivy-image-scan` runs the same pair at
-# push time, report-only (docs/SECURITY.md, "Trivy blocks in exactly one
+# push time, report-only, and only for a push that touches the Dockerfile,
+# the Makefile, scripts/ or files/bash/, so a push that only edits this file
+# gets no local report (docs/SECURITY.md, "Trivy blocks in exactly one
 # place"). The entries below therefore suppress a finding the release gate
 # really does produce, which is what gives their
 # `expired_at` dates teeth. Against a `trivy image`-only gate they would have
