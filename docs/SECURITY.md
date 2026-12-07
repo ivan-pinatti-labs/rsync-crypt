@@ -251,7 +251,8 @@ is blocking our own work over something upstream has not fixed yet.
 
 Every published image, `nightly` included, is scanned by both
 [Docker Scout](https://docs.docker.com/scout/) and
-[Trivy](https://trivy.dev/), in three places: locally before a push
+[Trivy](https://trivy.dev/), in three places: locally before a push that
+touches the Dockerfile, the Makefile, `scripts/` or `files/bash/`
 (`.pre-commit-config.yaml`'s `trivy-image-scan`, a `pre-push` hook, since a
 full image build is too slow to run on every commit) and again in CI
 (`.github/workflows/publish-image.yml` for a release, `nightly-build.yml` for
@@ -327,7 +328,8 @@ every workflow and the local pre-push hook pin, most recently on 2026-10-28;
 `.trivyignore.yaml`'s header records the measurement). Every entry
 carries an `expired_at` date and a `statement` explaining what would resolve
 it. Once that date passes, Trivy stops honoring the entry: the CVE reappears
-in the scan if it still reproduces, the release gate fails on it, and the next
+in the scan if it still reproduces at `CRITICAL` or `HIGH` (the release gate's
+threshold), the release gate fails on it, and the next
 release is forced to make a real decision instead of the entry quietly
 suppressing the same finding forever. Renewing an entry means picking a new
 `expired_at` and confirming the finding still reproduces per the rigor

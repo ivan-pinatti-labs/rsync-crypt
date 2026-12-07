@@ -219,8 +219,9 @@ repos:
 
       # Builds the image locally and scans it with Trivy before it can be
       # pushed. pre-push, not pre-commit: a full multi-stage image build is
-      # too slow to run on every commit, and Dockerfile/Makefile (the only
-      # two files this scopes to) change far less often than the files the
+      # too slow to run on every commit, and what this scopes to (the
+      # Dockerfile, the Makefile, scripts/ and files/bash/, the inputs the
+      # image is built from) changes far less often than the files the
       # other hooks above run against on every commit. This is a local
       # backstop for whoever is about to push; .github/workflows/publish-image.yml
       # runs the same scan, with the same .trivyignore.yaml, as the blocking
