@@ -414,9 +414,12 @@ CRITICAL/HIGH gate on its own, which is that gate working.
 
 edge reports **more** findings than the pinned branch, because its `r7` happens
 to be built with an *older* Go toolchain and so reintroduces the stdlib CVEs
-3.24 has already shed. So an `ALPINE_VERSION` bump is a decision about the base
-image; it is never a remediation for these entries, and moving to edge chasing
-one would regress the count.
+3.24 has already shed. So an `ALPINE_VERSION` bump to a release still on
+gocryptfs 2.6 is a decision about the base image, not a remediation for
+these entries, and moving to edge chasing one would regress the count. The
+exception is a release that carries gocryptfs 2.7 or later: that bump (with
+`GOCRYPTFS_VERSION`, which `resolve-apk-pins.yml` re-resolves) is exactly
+how these entries clear.
 
 The remaining option, building gocryptfs v2.7.0 from source, would clear all
 of them today (see above) and is deliberately rejected: see

@@ -230,7 +230,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2025-47913
     statement: >-
@@ -239,7 +241,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh/agent is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39828
     statement: >-
@@ -248,7 +252,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39829
     statement: >-
@@ -257,7 +263,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39830
     statement: >-
@@ -266,7 +274,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39831
     statement: >-
@@ -275,7 +285,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39832
     statement: >-
@@ -284,7 +296,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh/agent is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-39835
     statement: >-
@@ -293,7 +307,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-42508
     statement: >-
@@ -302,7 +318,9 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh/knownhosts is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
   - id: CVE-2026-46597
     statement: >-
@@ -311,5 +329,7 @@ vulnerabilities:
       at that tag reports it uncalled, and x/crypto/ssh is not in the
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
+      Fixed in gocryptfs v2.7.0 (x/crypto v0.58.0), not yet in Alpine.
+      Re-verified 2026-12-07 and renewed. Re-verify it is still uncalled,
+      then renew or drop.
     expired_at: 2027-02-05
