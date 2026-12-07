@@ -109,7 +109,7 @@
 # workflow.
 #
 # None of these are reachable, and that is the primary justification for every
-# entry, ahead of "no fix available upstream". All twelve are in
+# entry, ahead of "no fix available upstream". All eleven are in
 # `golang.org/x/crypto/ssh`, `ssh/agent` or `ssh/knownhosts`. gocryptfs is a
 # filesystem tool with no SSH client and no SSH server.
 #
@@ -154,8 +154,9 @@
 # risk-acceptance practice of keeping the window inside 90 days for a HIGH and
 # tightening it for a CRITICAL:
 #
-#   2026-11-05 (30 days) - CVE-2026-56854, the one CRITICAL.
-#   2026-11-07 (60 days) - the eleven HIGH entries.
+#   2027-02-05 (60 days) - all eleven, each HIGH since the 2026-12-07
+#   renewal (Trivy's database rated CVE-2026-56854 CRITICAL until then).
+#   A CRITICAL entry would get 30 days.
 #
 # Both windows are shorter than they would need to be if these were reachable
 # risks being tolerated, which they are not. They are re-verification
@@ -172,6 +173,19 @@
 # older Go image adds stdlib findings that are the scanner's, not the
 # binary's (go1.26.0 reported 2 called and 4 imported, all stdlib).
 #
+# 2026-12-07, all eleven, windows expired 2026-11-05 and 2026-11-07: 3.24's
+# package is now 2.6.1-r7, built with go1.26.9 and still x/crypto v0.33.0
+# (`go version -m` over the binary from the apk). At the v2.6.1 tag,
+# `go list -deps ./...` lists the same seven x/crypto packages and no ssh,
+# no non-vendored source file imports x/crypto/ssh, and govulncheck v1.1.4
+# built with go1.26.9 (CGO_ENABLED=0, -tags without_openssl) reports "0
+# vulnerabilities ... 0 in packages you import and 23 in modules you
+# require". `trivy rootfs` (0.76.2) over the extracted binary, with no
+# ignore file, reports these eleven (all HIGH) and no longer
+# CVE-2026-46595, whose entry is dropped. It also reports a stdlib
+# CVE-2026-111943 against go1.26.9, fixed in go1.26.10, which is not
+# listed here: see docs/SECURITY.md.
+#
 # On what would actually resolve them, keep two classes of CVE apart, because
 # conflating them sends people looking in the wrong place. A Go *stdlib* CVE
 # comes from the toolchain the package was compiled with, so an Alpine package
@@ -180,11 +194,11 @@
 # dependency* CVE, which is every entry below, comes from gocryptfs's own
 # go.mod. Alpine builds the release as published and does not patch dependency
 # versions, so no Alpine rebuild will ever move x/crypto off v0.33.0. Only a
-# gocryptfs release bumping its go.mod can, and master already carries
-# v0.52.0 with nothing cut off it since v2.6.1 (2025-08-10, thirteen months,
-# with historical gaps of one to nineteen). That clears eleven of the twelve.
-# CVE-2026-56854 needs v0.55.0, which master did not carry as of 2026-10-06,
-# so it needs a further bump upstream before a release can clear it.
+# gocryptfs release bumping its go.mod can. One has shipped: v2.7.0
+# (2026-11-11) requires x/crypto v0.58.0, past the v0.55.0 CVE-2026-56854
+# needs, so it clears all eleven. As of 2026-12-07 Alpine has not packaged
+# it (3.24 and edge both carry 2.6.1), and a stable branch rarely takes a new
+# upstream minor, so expect it in a later Alpine release.
 #
 # Measured 2026-09-08: 3.24's 2.6.1-r6 is go1.26.8 with x/crypto v0.33.0, and
 # edge's 2.6.1-r7 is go1.26.5 with x/crypto v0.33.0. Do not reach for a newer
@@ -197,20 +211,19 @@
 # per the header above.
 
 vulnerabilities:
-  # CRITICAL, 30-day re-verification window.
+  # HIGH, 60-day re-verification window, all eleven.
   - id: CVE-2026-56854
     statement: >-
-      CRITICAL in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
-      vendored by gocryptfs v2.6.1. Not reachable: govulncheck source mode
-      at that tag reports it uncalled, and x/crypto/ssh is not in the
-      build graph at all. Flagged only because Trivy resolves a Go binary's
+      HIGH (CRITICAL until Trivy's database rated it HIGH, seen 2026-12-07) in
+      golang.org/x/crypto/ssh, via the x/crypto v0.33.0 vendored by
+      gocryptfs v2.6.1. Not reachable: govulncheck source mode at that tag
+      reports it uncalled, and x/crypto/ssh is not in the build graph at
+      all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Fixed upstream in
-      x/crypto v0.55.0, past the v0.52.0 gocryptfs master carried on
-      2026-10-06, so a release cut from that master would not clear it.
-      Re-verified 2026-10-06 and renewed. Re-verify it is still uncalled,
-      then renew or drop.
-    expired_at: 2026-11-05
-  # HIGH, 60-day re-verification window.
+      x/crypto v0.55.0; gocryptfs v2.7.0 requires v0.58.0. Re-verified
+      2026-12-07 and renewed. Re-verify it is still uncalled, then renew or
+      drop.
+    expired_at: 2027-02-05
   - id: CVE-2025-22869
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -219,7 +232,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2025-47913
     statement: >-
       HIGH in golang.org/x/crypto/ssh/agent, via the x/crypto v0.33.0
@@ -228,7 +241,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39828
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -237,7 +250,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39829
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -246,7 +259,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39830
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -255,7 +268,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39831
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -264,7 +277,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39832
     statement: >-
       HIGH in golang.org/x/crypto/ssh/agent, via the x/crypto v0.33.0
@@ -273,7 +286,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-39835
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -282,7 +295,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-42508
     statement: >-
       HIGH in golang.org/x/crypto/ssh/knownhosts, via the x/crypto v0.33.0
@@ -291,16 +304,7 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
-  - id: CVE-2026-46595
-    statement: >-
-      HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
-      vendored by gocryptfs v2.6.1. Not reachable: govulncheck source mode
-      at that tag reports it uncalled, and x/crypto/ssh is not in the
-      build graph at all. Flagged only because Trivy resolves a Go binary's
-      vulnerabilities per module, not per linked package. Re-verify it is
-      still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05
   - id: CVE-2026-46597
     statement: >-
       HIGH in golang.org/x/crypto/ssh, via the x/crypto v0.33.0
@@ -309,4 +313,4 @@ vulnerabilities:
       build graph at all. Flagged only because Trivy resolves a Go binary's
       vulnerabilities per module, not per linked package. Re-verify it is
       still uncalled, then renew or drop.
-    expired_at: 2026-11-07
+    expired_at: 2027-02-05

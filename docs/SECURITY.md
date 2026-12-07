@@ -364,11 +364,13 @@ risk.
 
 Windows follow severity, which is ordinary risk-acceptance practice: keep a
 `HIGH` exception inside 90 days, tighten it for a `CRITICAL`, and never let an
-expired one auto-renew. Today that means **30 days for the one `CRITICAL`
-entry and 60 days for the eleven `HIGH` ones**. A shared date across all
-twelve was the first arrangement and was replaced: they do share one root
-cause, but severity is what the practice keys on, and a single date meant the
-`CRITICAL` inherited the most permissive window on the list.
+expired one auto-renew: **30 days for a `CRITICAL` entry and 60 days for a
+`HIGH` one**. A shared date across all of them was the first arrangement and
+was replaced: they do share one root cause, but severity is what the practice
+keys on, and a single date meant the one `CRITICAL` inherited the most
+permissive window on the list. Since the 2026-12-07 renewal all eleven are
+`HIGH` (Trivy's database moved CVE-2026-56854 down from `CRITICAL`), so they
+share the 60 day window again, by severity rather than by default.
 
 Do not tie the window to gocryptfs's own release cadence, which cannot carry
 it. Upstream has shipped nothing since v2.6.1 (2025-08-10), and its historical
@@ -389,10 +391,16 @@ dependency versions, so **no number of Alpine rebuilds will move `x/crypto` off
 v0.33.0.** That is why the Go-stdlib entries this list used to carry cleared by
 themselves while these did not: 3.24's `2.6.1-r6` is compiled with go1.26.8,
 new enough to shed the stdlib findings, and still vendors `x/crypto` v0.33.0.
-gocryptfs `master` already carries v0.52.0; until a release is cut off it,
-there is nothing for Alpine to package. That covers eleven of the twelve
-entries: CVE-2026-56854 is fixed only in `x/crypto` v0.55.0, which `master`
-did not carry as of 2026-10-06, so it needs a further upstream bump as well.
+gocryptfs v2.7.0 (2026-11-11) requires `x/crypto` v0.58.0, which clears every
+entry, CVE-2026-56854 (fixed in v0.55.0) included. As of 2026-12-07 Alpine
+has not packaged it: 3.24 and edge both carry 2.6.1, and a stable branch
+rarely takes a new upstream minor, so expect it with a later Alpine release.
+
+The 2026-12-07 re-verification also turned up a stdlib finding the list does
+not carry: CVE-2026-111943 (`crypto/x509`, `HIGH`) against the go1.26.9 that
+3.24's `2.6.1-r7` is built with, fixed in go1.26.10. It is the other class:
+an Alpine rebuild with a newer Go clears it. Until then it fails the
+CRITICAL/HIGH gate on its own, which is that gate working.
 
 **A newer Alpine is not the answer either, and is currently worse.** Measured
 2026-09-08 against the extracted binary:

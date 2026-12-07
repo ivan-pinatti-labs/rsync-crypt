@@ -745,7 +745,7 @@ or `ssh/knownhosts`, and **none of those packages are linked into the shipped
 binary**. They are reported because Trivy resolves a Go binary at *module*
 granularity from its embedded build info, so one `golang.org/x/crypto v0.33.0`
 dependency pulls in every CVE against that module regardless of what the linker
-kept. Do not read the list as twelve reachable holes in the image. The expiry
+kept. Do not read the list as eleven reachable holes in the image. The expiry
 exists to force re-verification of the unreachability claim, which is the part
 that could change (a future gocryptfs could start linking `ssh`), not to time a
 fix.
@@ -799,11 +799,9 @@ Conflating them is easy and wrong, so keep them apart:
   `golang.org/x/crypto`) come from gocryptfs's own `go.mod`. Alpine builds the
   release as published and does not patch dependency versions, so **no number
   of Alpine rebuilds will move `x/crypto` off v0.33.0.** Only a gocryptfs
-  release that bumps its `go.mod` can, and `master` already carries v0.52.0
-  with no release cut off it since v2.6.1 (2025-08-10), gaps historically
-  running one to nineteen months. That clears eleven of the twelve:
-  CVE-2026-56854 needs `x/crypto` v0.55.0, which `master` did not carry as of
-  2026-10-06.
+  release that bumps its `go.mod` can. v2.7.0 (2026-11-11) does, to
+  `x/crypto` v0.58.0, which clears every entry; it waits on Alpine
+  packaging it (not done as of 2026-12-07).
 
 Measured 2026-09-08, which is what settles it: 3.24 `2.6.1-r6` is go1.26.8 with
 `x/crypto v0.33.0`, and edge `2.6.1-r7` is go1.26.5 with `x/crypto v0.33.0`.
