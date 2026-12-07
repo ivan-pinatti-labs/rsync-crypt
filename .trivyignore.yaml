@@ -43,16 +43,14 @@
 # is the early warning, not the enforcement.
 #
 # gocryptfs is the only Go binary in this image, installed via `apk add
-# gocryptfs~=${GOCRYPTFS_VERSION}` (see Dockerfile). Its upstream release
-# (v2.6.1, the latest as of this writing) still pins golang.org/x/crypto
-# v0.33.0 and was built with Go 1.26.3; gocryptfs's `master` branch has
-# already bumped to x/crypto v0.52.0 and Go 1.25.0, but no release has
-# shipped with that bump yet. All CVE IDs below are upstream, in gocryptfs's
-# own vendored dependencies, with no fix available on our side until
-# gocryptfs cuts a release off that branch (and, for CVE-2026-56854, bumps
-# x/crypto again first; see below). docs/SECURITY.md's "Why not build
-# gocryptfs from source" spells out the trade-off that makes that the
-# accepted position rather than something to route around.
+# gocryptfs~=${GOCRYPTFS_VERSION}` (see Dockerfile). The release Alpine
+# packages, v2.6.1, pins golang.org/x/crypto v0.33.0. gocryptfs v2.7.0
+# (2026-11-11) requires x/crypto v0.58.0, which clears every CVE below, but
+# as of 2026-12-07 Alpine has not packaged it. All CVE IDs below are
+# upstream, in gocryptfs's own vendored dependencies, with no fix available
+# on our side until Alpine ships v2.7.0 or later. docs/SECURITY.md's "Why
+# not build gocryptfs from source" spells out the trade-off that makes that
+# the accepted position rather than something to route around.
 #
 # Docker Scout's SBOM-based scan (see .github/workflows/publish-image.yml)
 # flags these. A plain `trivy image` scan of this image currently does NOT:

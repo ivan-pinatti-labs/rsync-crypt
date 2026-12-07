@@ -290,11 +290,11 @@ visible to the person making it.
 
 `.trivyignore.yaml` at the repository root lists CVE IDs that Trivy's
 blocking gate would otherwise fail on, with no fix available on our side.
-All of them today trace to gocryptfs, the only Go binary in this image: its
-upstream release still pins `golang.org/x/crypto` v0.33.0, flagged for
-multiple CVEs. gocryptfs's own `master` branch has already bumped past it,
-but no release has shipped with that bump yet, so there is nothing to
-upgrade to. `.trivyignore.yaml`'s own header comment carries the full
+All of them today trace to gocryptfs, the only Go binary in this image: the
+release Alpine packages, v2.6.1, pins `golang.org/x/crypto` v0.33.0, flagged
+for multiple CVEs. gocryptfs v2.7.0 has shipped with `x/crypto` v0.58.0,
+past every one of them, but as of 2026-12-07 Alpine has not packaged it, so
+there is nothing to upgrade to yet. `.trivyignore.yaml`'s own header comment carries the full
 reasoning, including a wrinkle worth knowing before touching that file: a
 plain `trivy image` scan of this image does not actually surface these
 CVEs, because Trivy tracks gocryptfs purely as the Alpine `apk` package once
@@ -417,8 +417,8 @@ to be built with an *older* Go toolchain and so reintroduces the stdlib CVEs
 image; it is never a remediation for these entries, and moving to edge chasing
 one would regress the count.
 
-The remaining option, building gocryptfs from source off `master`, would clear
-all but CVE-2026-56854 today (see above) and is deliberately rejected: see
+The remaining option, building gocryptfs v2.7.0 from source, would clear all
+of them today (see above) and is deliberately rejected: see
 "Why not build gocryptfs from source" below. Which leaves the honest position,
 and it is a comfortable one rather than a resignation: nothing needs fixing,
 because the vulnerable packages are not linked into the binary at all.
