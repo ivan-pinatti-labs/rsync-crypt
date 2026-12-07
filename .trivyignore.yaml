@@ -73,11 +73,13 @@
 # "Dismissal guidelines" for why a sub-gate or no-alternative finding stays
 # open instead of being swept into this file to make the tab look clean.
 #
-# That detection gap is why both gates run a second, blocking `trivy rootfs`
-# scan against the extracted binary, on top of their `trivy image` scan: see
-# publish-image.yml's "Scan the gocryptfs binary with Trivy (gate, amd64)" and
-# .pre-commit-config.yaml's `trivy-image-scan`. The entries below therefore
-# suppress a finding a gate really does produce, which is what gives their
+# That detection gap is why the release gate runs a second, blocking `trivy
+# rootfs` scan against the extracted binary, on top of its `trivy image` scan:
+# see publish-image.yml's "Scan the gocryptfs binary with Trivy (gate,
+# amd64)". .pre-commit-config.yaml's `trivy-image-scan` runs the same pair at
+# push time, report-only (docs/SECURITY.md, "Trivy blocks in exactly one
+# place"). The entries below therefore suppress a finding the release gate
+# really does produce, which is what gives their
 # `expired_at` dates teeth. Against a `trivy image`-only gate they would have
 # been inert, and an expiry on an inert entry enforces nothing at all.
 #

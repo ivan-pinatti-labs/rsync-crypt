@@ -345,9 +345,10 @@ with the pinned Trivy version, `trivy image` reports zero CRITICAL/HIGH while
 `trivy rootfs` against the binary extracted from that same image reports all
 twelve.
 
-So both gates (`publish-image.yml` and the local pre-push hook) run a second,
-blocking `trivy rootfs` scan against `/usr/bin/gocryptfs` extracted from the
-image they just built, per platform in CI. Without it every entry in
+So `publish-image.yml` runs a second, blocking `trivy rootfs` scan against
+`/usr/bin/gocryptfs` extracted from the image it just built, per platform, and
+the local pre-push hook runs the same scan report-only (see "Trivy blocks in
+exactly one place" above). Without the release one, every entry in
 `.trivyignore.yaml` would be suppressing a finding no gate ever produces,
 `expired_at` would lapse with nothing failing, and this whole section would
 describe an enforcement mechanism that does not enforce. An ignore list whose
