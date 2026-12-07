@@ -327,8 +327,8 @@ every workflow and the local pre-push hook pin, most recently on 2026-10-28;
 `.trivyignore.yaml`'s header records the measurement). Every entry
 carries an `expired_at` date and a `statement` explaining what would resolve
 it. Once that date passes, Trivy stops honoring the entry: the CVE reappears
-in the scan, the release gate fails, and the next release is forced to make a
-real decision instead of the entry quietly
+in the scan if it still reproduces, the release gate fails on it, and the next
+release is forced to make a real decision instead of the entry quietly
 suppressing the same finding forever. Renewing an entry means picking a new
 `expired_at` and confirming the finding still reproduces per the rigor
 above, exactly as if it were a new entry; it does not mean bumping the date
