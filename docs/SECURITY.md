@@ -290,11 +290,11 @@ visible to the person making it.
 
 `.trivyignore.yaml` at the repository root lists CVE IDs that Trivy's
 blocking gate would otherwise fail on, with no fix available on our side.
-All of them today trace to gocryptfs, the only Go binary in this image: its
-upstream release still pins `golang.org/x/crypto` v0.33.0, flagged for
-multiple CVEs. gocryptfs's own `master` branch has already bumped past it,
-but no release has shipped with that bump yet, so there is nothing to
-upgrade to. `.trivyignore.yaml`'s own header comment carries the full
+All of them today trace to gocryptfs, the only Go binary in this image: the
+release Alpine packages, v2.6.1, pins `golang.org/x/crypto` v0.33.0, flagged
+for multiple CVEs. gocryptfs v2.7.0 has shipped with `x/crypto` v0.58.0,
+past every one of them, but as of 2026-12-07 Alpine has not packaged it, so
+there is nothing to upgrade to yet. `.trivyignore.yaml`'s own header comment carries the full
 reasoning, including a wrinkle worth knowing before touching that file: a
 plain `trivy image` scan of this image does not actually surface these
 CVEs, because Trivy tracks gocryptfs purely as the Alpine `apk` package once
@@ -364,15 +364,18 @@ risk.
 
 Windows follow severity, which is ordinary risk-acceptance practice: keep a
 `HIGH` exception inside 90 days, tighten it for a `CRITICAL`, and never let an
-expired one auto-renew. Today that means **30 days for the one `CRITICAL`
-entry and 60 days for the eleven `HIGH` ones**. A shared date across all
-twelve was the first arrangement and was replaced: they do share one root
-cause, but severity is what the practice keys on, and a single date meant the
-`CRITICAL` inherited the most permissive window on the list.
+expired one auto-renew: **30 days for a `CRITICAL` entry and 60 days for a
+`HIGH` one**. A shared date across all of them was the first arrangement and
+was replaced: they do share one root cause, but severity is what the practice
+keys on, and a single date meant the one `CRITICAL` inherited the most
+permissive window on the list. Since the 2026-12-07 renewal all eleven are
+`HIGH` (Trivy's database moved CVE-2026-56854 down from `CRITICAL`), so they
+share the 60 day window again, by severity rather than by default.
 
 Do not tie the window to gocryptfs's own release cadence, which cannot carry
-it. Upstream has shipped nothing since v2.6.1 (2025-08-10), and its historical
-gaps run from one month to nineteen.
+it. Upstream went fifteen months from v2.6.1 (2025-08-10) to v2.7.0
+(2026-11-11), its historical gaps run from one month to nineteen, and Alpine
+packaging a release adds its own wait on top.
 
 ### Which fixes Alpine can deliver, and which it cannot
 
@@ -389,10 +392,16 @@ dependency versions, so **no number of Alpine rebuilds will move `x/crypto` off
 v0.33.0.** That is why the Go-stdlib entries this list used to carry cleared by
 themselves while these did not: 3.24's `2.6.1-r6` is compiled with go1.26.8,
 new enough to shed the stdlib findings, and still vendors `x/crypto` v0.33.0.
-gocryptfs `master` already carries v0.52.0; until a release is cut off it,
-there is nothing for Alpine to package. That covers eleven of the twelve
-entries: CVE-2026-56854 is fixed only in `x/crypto` v0.55.0, which `master`
-did not carry as of 2026-10-06, so it needs a further upstream bump as well.
+gocryptfs v2.7.0 (2026-11-11) requires `x/crypto` v0.58.0, which clears every
+entry, CVE-2026-56854 (fixed in v0.55.0) included. As of 2026-12-07 Alpine
+has not packaged it: 3.24 and edge both carry 2.6.1, and a stable branch
+rarely takes a new upstream minor, so expect it with a later Alpine release.
+
+The 2026-12-07 re-verification also turned up a stdlib finding the list does
+not carry: CVE-2026-111943 (`crypto/x509`, `HIGH`) against the go1.26.9 that
+3.24's `2.6.1-r7` is built with, fixed in go1.26.10. It is the other class:
+an Alpine rebuild with a newer Go clears it. Until then it fails the
+CRITICAL/HIGH gate on its own, which is that gate working.
 
 **A newer Alpine is not the answer either, and is currently worse.** Measured
 2026-09-08 against the extracted binary:
@@ -405,12 +414,15 @@ did not carry as of 2026-10-06, so it needs a further upstream bump as well.
 
 edge reports **more** findings than the pinned branch, because its `r7` happens
 to be built with an *older* Go toolchain and so reintroduces the stdlib CVEs
-3.24 has already shed. So an `ALPINE_VERSION` bump is a decision about the base
-image; it is never a remediation for these entries, and moving to edge chasing
-one would regress the count.
+3.24 has already shed. So an `ALPINE_VERSION` bump to a release still on
+gocryptfs 2.6 is a decision about the base image, not a remediation for
+these entries, and moving to edge chasing one would regress the count. The
+exception is a release that carries gocryptfs 2.7 or later: that bump (with
+`GOCRYPTFS_VERSION`, which `resolve-apk-pins.yml` re-resolves) is exactly
+how these entries clear.
 
-The remaining option, building gocryptfs from source off `master`, would clear
-all but CVE-2026-56854 today (see above) and is deliberately rejected: see
+The remaining option, building gocryptfs v2.7.0 from source, would clear all
+of them today (see above) and is deliberately rejected: see
 "Why not build gocryptfs from source" below. Which leaves the honest position,
 and it is a comfortable one rather than a resignation: nothing needs fixing,
 because the vulnerable packages are not linked into the binary at all.
@@ -472,12 +484,11 @@ see "CI never autofixes" in `AGENTS.md`.
 ### Why not build gocryptfs from source
 
 The Dockerfile installs gocryptfs from Alpine's own package repository
-(`apk add gocryptfs~=${GOCRYPTFS_VERSION}`), not by compiling gocryptfs's
-`master` branch. `master` already carries the fix for all but one CVE in
-`.trivyignore.yaml`: it has moved past the vendored `golang.org/x/crypto`
-version the Alpine package still ships, though not yet (as of 2026-10-06)
-to the v0.55.0 that CVE-2026-56854 needs. Building from source would clear
-most of the accepted-risk list immediately.
+(`apk add gocryptfs~=${GOCRYPTFS_VERSION}`), not by compiling gocryptfs
+itself. The v2.7.0 release carries the fix for every CVE in
+`.trivyignore.yaml` (it requires `golang.org/x/crypto` v0.58.0, past the
+v0.33.0 the Alpine package still ships), so building it from source would
+clear the accepted-risk list immediately.
 
 That trade is deliberate, not an oversight. The Alpine package is built,
 tested, and signed as part of a distribution release process this project

@@ -95,13 +95,13 @@ def test_parse_ignorefile_treats_an_empty_statement_as_missing():
 
 
 def test_parse_ignorefile_matches_the_real_repository_file():
-    # The actual file this script audits in CI. Twelve entries today (see
+    # The actual file this script audits in CI. Eleven entries today (see
     # .trivyignore.yaml's own header for why); this assertion is meant to
     # break, loudly, the day that count changes without this test being
     # updated alongside it.
     real_file = REPO_ROOT / ".trivyignore.yaml"
     entries = audit.parse_ignorefile(real_file.read_text())
-    assert len(entries) == 12
+    assert len(entries) == 11
     assert all(e.expired_at is not None for e in entries)
     assert all(e.statement for e in entries)
 
