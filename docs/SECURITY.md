@@ -251,7 +251,8 @@ is blocking our own work over something upstream has not fixed yet.
 
 Every published image, `nightly` included, is scanned by both
 [Docker Scout](https://docs.docker.com/scout/) and
-[Trivy](https://trivy.dev/), in three places: locally before a push
+[Trivy](https://trivy.dev/), in three places: locally before a push that
+touches the Dockerfile, the Makefile, `scripts/` or `files/bash/`
 (`.pre-commit-config.yaml`'s `trivy-image-scan`, a `pre-push` hook, since a
 full image build is too slow to run on every commit) and again in CI
 (`.github/workflows/publish-image.yml` for a release, `nightly-build.yml` for
@@ -327,8 +328,9 @@ every workflow and the local pre-push hook pin, most recently on 2026-10-28;
 `.trivyignore.yaml`'s header records the measurement). Every entry
 carries an `expired_at` date and a `statement` explaining what would resolve
 it. Once that date passes, Trivy stops honoring the entry: the CVE reappears
-in the scan, the CRITICAL/HIGH gate fails, and the next person to touch this
-repository is forced to make a real decision instead of the entry quietly
+in the scan if it still reproduces at `CRITICAL` or `HIGH` (the release gate's
+threshold), the release gate fails on it, and the next
+release is forced to make a real decision instead of the entry quietly
 suppressing the same finding forever. Renewing an entry means picking a new
 `expired_at` and confirming the finding still reproduces per the rigor
 above, exactly as if it were a new entry; it does not mean bumping the date
@@ -345,9 +347,10 @@ with the pinned Trivy version, `trivy image` reports zero CRITICAL/HIGH while
 `trivy rootfs` against the binary extracted from that same image reports all
 twelve.
 
-So both gates (`publish-image.yml` and the local pre-push hook) run a second,
-blocking `trivy rootfs` scan against `/usr/bin/gocryptfs` extracted from the
-image they just built, per platform in CI. Without it every entry in
+So `publish-image.yml` runs a second, blocking `trivy rootfs` scan against
+`/usr/bin/gocryptfs` extracted from the image it just built, per platform, and
+the local pre-push hook runs the same scan report-only (see "Trivy blocks in
+exactly one place" above). Without the release one, every entry in
 `.trivyignore.yaml` would be suppressing a finding no gate ever produces,
 `expired_at` would lapse with nothing failing, and this whole section would
 describe an enforcement mechanism that does not enforce. An ignore list whose

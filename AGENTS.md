@@ -720,8 +720,11 @@ while both gates still ran `trivy image` only. Since `trivy image` never
 produces these findings, expiring an entry would have changed nothing: the
 gate would keep passing, and the documentation would have been promising an
 enforcement that could not fire. A CodeRabbit review caught it before merge.
-Both gates now run a blocking `trivy rootfs` scan against the extracted
-binary as well, which is what makes the expiry real. The general lesson: when
+The release gate (`publish-image.yml`) now runs a blocking `trivy rootfs`
+scan against the extracted binary as well, which is what makes the expiry
+real; the pre-push hook runs the same scan report-only, since a push should
+not be stopped by an upstream CVE its author cannot fix (docs/SECURITY.md,
+"Trivy blocks in exactly one place"). The general lesson: when
 adding a suppression with an expiry, first confirm that some gate actually
 produces the finding being suppressed, because an expiry on an inert entry is
 worse than no expiry, it reads like a control while enforcing nothing.
