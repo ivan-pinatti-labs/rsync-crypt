@@ -121,7 +121,7 @@ jobs:
     # rather than a line one, so it gets the pair below.
     # editorconfig-checker-disable
     # yamllint disable-line rule:line-length
-    uses: ivan-pinatti-labs/gh-actions/.github/workflows/reusable-coderabbit-gate.yml@1fa76e12b35451e137c733666b1c40ac08fc2905 # v0.12.18
+    uses: ivan-pinatti-labs/gh-actions/.github/workflows/reusable-coderabbit-gate.yml@efa3ca8b6f4c7d9e061f38d5011d51d783bffbb1 # v0.12.20
     # editorconfig-checker-enable
     permissions:
       contents: read
