@@ -14,7 +14,7 @@
 # `ARG NAME=value` line it annotates, which is Renovate's documented
 # convention for this pattern.
 # renovate: datasource=docker depName=alpine versioning=docker
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 FROM alpine:${ALPINE_VERSION}
 
 # The seven apk `~=` constraints below are deliberately NOT `# renovate:`
