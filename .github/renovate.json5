@@ -21,7 +21,7 @@
   // That matters most for the custom regex manager below, which depends on a
   // hand-written pattern that will match nothing, silently, if the Dockerfile
   // is renamed or its `# renovate:` annotation format changes.
-  dependencyDashboard: true,
+  dependencyDashboard: { enabled: true },
 
   timezone: "America/Toronto",
 
