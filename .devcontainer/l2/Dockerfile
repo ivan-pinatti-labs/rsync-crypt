@@ -2,7 +2,7 @@
 # credentials (see docs/LAYERS.md in devcontainer-airlock). The suite builds
 # the product image and starts sshd and gocryptfs containers of its own, so it
 # runs with `l2 --engine`, which points `docker` at the L2 engine.
-ARG L2_IMAGE=ghcr.io/ivan-pinatti-labs/airlock-l2@sha256:f1d2a6fdca8261b45cd460d5acfa10b1b809a582c486811684481714611a7f08
+ARG L2_IMAGE=ghcr.io/ivan-pinatti-labs/airlock-l2@sha256:130ed8f52a2ae942e83ee8718ae712b1f6be786241fa2a0e3426210a60a9836c
 # hadolint ignore=DL3006
 FROM ${L2_IMAGE}
 USER 0:0
