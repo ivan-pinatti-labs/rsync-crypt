@@ -471,7 +471,7 @@ PODMAN ?= $(if $(CONTAINER_HOST),podman-remote,podman)
 # renovate: datasource=docker depName=docker.io/library/python
 PYTHON_IMAGE ?= docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 # renovate: datasource=docker depName=docker.io/kcov/kcov
-KCOV_IMAGE ?= docker.io/kcov/kcov:latest@sha256:328f4a26c7332eeb9939c43183115d53335f1e0062a2b5b0cf0333f3e1970d41
+KCOV_IMAGE ?= docker.io/kcov/kcov:latest@sha256:1d45a45c3ed4b3e5ed58b5014af00d59c6c6d500f268e0beccd3f65341f662bb
 # The shell coverage measures is discovered, never listed by hand, so a new
 # script is held at 100% from its first commit. A shell script is a file git
 # would commit (tracked, plus new ones not ignored) whose name ends in .sh or
