@@ -482,7 +482,7 @@ jobs:
         # without a distinct category per platform (and per scanner) each
         # later upload would silently replace an earlier one on the same
         # commit instead of appearing alongside it.
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: scout-results-amd64.sarif
           category: scout-amd64
@@ -500,7 +500,7 @@ jobs:
           sarif-file: scout-results-arm64.sarif
 
       - name: Upload the Docker Scout (arm64) scan to code scanning
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: scout-results-arm64.sarif
           category: scout-arm64
@@ -553,7 +553,7 @@ jobs:
             --ignorefile /work/.trivyignore.yaml "${IMAGE_REF}"
 
       - name: Upload the Trivy (amd64) scan to code scanning
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: ${{ runner.temp }}/trivy-out/trivy-results-amd64.sarif
           category: trivy-amd64
@@ -573,7 +573,7 @@ jobs:
             --ignorefile /work/.trivyignore.yaml "${IMAGE_REF}"
 
       - name: Upload the Trivy (arm64) scan to code scanning
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: ${{ runner.temp }}/trivy-out/trivy-results-arm64.sarif
           category: trivy-arm64
